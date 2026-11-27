@@ -1,5 +1,6 @@
 2026-11-27
 * Add man page
+* Set next version to 0.3
 
 2026-11-16
 * Use [static 1] length for array function parameters in xtee_string
