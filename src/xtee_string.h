@@ -59,27 +59,30 @@ typedef struct XteeStringList {
  * free it after calling this function.
  * The memory allocation is "moved" to and managed through the returned
  * XteeString. */
-XteeString move_string_to_XteeString(char *s);
+XteeString move_string_to_XteeString(char s[static 1]);
 
-XteeString XteeString_create_from_charstring(const char *s);
+XteeString XteeString_create_from_charstring(const char s[static 1]);
 
 XteeString XteeConstString_to_new_XteeString(const XteeConstString);
-XteeString XteeString_merge_char_strings(const char *s1, const char *s2);
+XteeString XteeString_merge_char_strings(const char s1[static 1],
+                const char s2[static 1]);
 XteeString XteeString_merge_XteeConstString_charstring(
-                const XteeConstString cstr, const char *charstr);
+                const XteeConstString cstr, const char charstr[static 1]);
 XteeString XteeString_merge_XteeConstStrings(
                 const XteeConstString cstr1, const XteeConstString cstr2);
 
 /* Merge all char strings in block until NULL is encountered. */
-char *xtee_string_merge_char_strings_block(const char **strs);
+char *xtee_string_merge_char_strings_block(const char *strs[static 1]);
 
 void XteeStringList_free(XteeStringList list);
-void xtee_add_charstring_to_XteeStringList(XteeStringList *list,
-                const char *s);
-void xtee_remove_string_in_XteeStringList(XteeStringList *list, size_t i);
+void xtee_add_charstring_to_XteeStringList(XteeStringList list[static 1],
+                const char s[static 1]);
+void xtee_remove_string_in_XteeStringList(XteeStringList list[static 1],
+                size_t i);
 XteeStringList XteeStringList_duplicate(XteeStringList list);
-bool XteeStringList_is_charstring_present(const XteeStringList *restrict list,
-                const char *restrict s);
+bool XteeStringList_is_charstring_present(
+                const XteeStringList list[restrict static 1],
+                const char s[restrict static 1]);
 
 inline void
 XteeString_free(XteeString xteestr)
@@ -106,13 +109,13 @@ XteeString_duplicate(const XteeString str)
 }
 
 inline bool
-xtee_strcmp_bool(const char *s1, const char *s2)
+xtee_strcmp_bool(const char s1[static 1], const char s2[static 1])
 {
         return (strcmp(s1, s2) == 0);
 }
 
 inline bool
-xtee_is_charstring_number(const char *s)
+xtee_is_charstring_number(const char s[static 1])
 {
         while(*s != '\0') {
                 if (!isdigit((int)*s)) {
@@ -124,7 +127,7 @@ xtee_is_charstring_number(const char *s)
 }
 
 inline char *
-xtee_strdup_or_exit(const char *s)
+xtee_strdup_or_exit(const char s[static 1])
 {
         char *r;
 
@@ -135,14 +138,14 @@ xtee_strdup_or_exit(const char *s)
 }
 
 inline void
-init_XteeStringList(XteeStringList *list)
+init_XteeStringList(XteeStringList list[static 1])
 {
         list->data = NULL;
         list->n = 0;
 }
 
 inline bool
-charstring_has_equal_sign(const char *s)
+charstring_has_equal_sign(const char s[static 1])
 {
         while (*s != '\0') {
                 if (*s == '=') {
@@ -154,7 +157,8 @@ charstring_has_equal_sign(const char *s)
 }
 
 inline char *
-xtee_string_merge_char_strings(const char *s1, const char *s2)
+xtee_string_merge_char_strings(const char s1[static 1],
+                const char s2[static 1])
 {
         const char *strs_block[3] = { s1, s2, NULL };
         return xtee_string_merge_char_strings_block(strs_block);

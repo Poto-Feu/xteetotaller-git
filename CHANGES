@@ -1,3 +1,9 @@
+2026-11-27
+* Add man page
+
+2026-11-16
+* Use [static 1] length for array function parameters in xtee_string
+
 2026-11-13
 * Add title to Change Wine version and Install DXVK dialogs
 

@@ -1,0 +1,38 @@
+.Dd November 27, 2026
+.Dt XTEETOTALLER 1
+.Os
+.Sh NAME
+.Nm xteetotaller
+.Nd Wine prefixes and programs manager
+.Sh SYNOPSIS
+.Nm
+.Op Ar \-toolkitoption ...
+.Sh DESCRIPTION
+.Nm
+provides a GUI to manage Wine programs and prefixes.
+Either the Wine system-wide installation or Wine builds in the xteetotaller
+data directory can be used to create prefixes and run programs.
+It uses Motif which is lightweight compared to other GUI toolkits.
+.Sh OPTIONS
+xteetotaller supports X11 Toolkit Intrinsic command line options.
+See
+.Em X Ns
+(7) for more information.
+.Sh FILES
+.Pa $XTEE_DATA_DIR
+- xteetotaller data directory.
+By default its value is $HOME/.xteetotaller.
+.Pp
+.Pa $XTEE_DATA_DIR/config
+- configuration file for xteetotaller.
+.Pp
+.Pa $XTEE_DATA_DIR/prefixes
+- Wine prefixes metadata directory.
+.Pp
+.Pa $XTEE_DATA_DIR/components/wine
+- Wine builds directory.
+.Pp
+.Pa $XTEE_DATA_DIR/components/dxvk
+- DXVK builds directory.
+.Sh SEE ALSO
+.Xr winetricks 1

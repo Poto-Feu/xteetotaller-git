@@ -50,6 +50,8 @@ xteetotaller_SOURCES =  src/xteetotaller.c \
                         src/xtee_utils.h \
                         src/xtee_wine.c \
                         src/xtee_wine.h
+
+dist_man_MANS = docs/man/xteetotaller.1
 dist_doc_DATA = README \
                 AUTHORS \
                 CHANGES \
