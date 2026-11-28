@@ -24,7 +24,7 @@ extern inline char *xtee_bool_to_string(bool x);
 extern inline bool xtee_string_to_bool(const char *s);
 
 void
-xtee_env_data_add_var_to_handler(XteeEnvDataHandler *handler,
+xtee_env_data_add_var_to_handler(XteeEnvDataHandler handler[restrict static 1],
                 const char *restrict name, const char *restrict value)
 {
         if (!handler->n) {
@@ -51,7 +51,7 @@ xtee_env_data_add_var_to_handler(XteeEnvDataHandler *handler,
 }
 
 void
-xtee_env_data_free_handler(XteeEnvDataHandler *handler)
+xtee_env_data_free_handler(XteeEnvDataHandler handler[static 1])
 {
         for (size_t i = 0; i < handler->n; ++i) {
                 free(handler->block[i].name);
@@ -63,7 +63,7 @@ xtee_env_data_free_handler(XteeEnvDataHandler *handler)
 }
 
 void
-xtee_env_data_remove_var_from_handler(XteeEnvDataHandler *handler,
+xtee_env_data_remove_var_from_handler(XteeEnvDataHandler handler[static 1],
                 size_t i)
 {
         if (i >= handler->n) {
@@ -76,4 +76,5 @@ xtee_env_data_remove_var_from_handler(XteeEnvDataHandler *handler,
         --handler->n;
 }
 
-extern inline void xtee_env_data_init_handler(XteeEnvDataHandler *handler);
+extern inline void xtee_env_data_init_handler(
+                XteeEnvDataHandler handler[static 1]);

@@ -21,6 +21,6 @@
 
 #include "xtee_gui_form.h"
 
-void xtee_gui_show_new_prefix_dialog(XteeGuiBasicFormDialog *dialog);
+void xtee_gui_show_new_prefix_dialog(XteeGuiBasicFormDialog dialog[static 1]);
 
 #endif

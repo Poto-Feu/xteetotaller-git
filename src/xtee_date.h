@@ -28,6 +28,6 @@ typedef struct XteeDate {
         char day[3];
 } XteeDate;
 
-void xtee_date_set_to_current_day(XteeDate *date);
+void xtee_date_set_to_current_day(XteeDate date[static 1]);
 
 #endif

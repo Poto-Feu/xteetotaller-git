@@ -113,7 +113,7 @@ get_installed_wine_arch(XteeConstString wine_root_dir)
 }
 
 static void
-xtee_wine_version_set_paths(XteeWineVersionData *data,
+xtee_wine_version_set_paths(XteeWineVersionData data[static 1],
                 XteeConstString wine_root_dir)
 {
         const char *wine_exe_suffix = "/bin/wine";

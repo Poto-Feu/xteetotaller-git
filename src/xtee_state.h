@@ -27,7 +27,7 @@ extern bool xtee_state_is_prefix_loaded;
 void xtee_state_free(void);
 
 XteePrefix *xtee_state_get_loaded_prefix(void);
-void xtee_state_set_loaded_prefix(const XteePrefix *val);
+void xtee_state_set_loaded_prefix(const XteePrefix val[static 1]);
 
 enum XteeGetProgramDataStatus xtee_state_set_loaded_program(
                 const char *program_id);

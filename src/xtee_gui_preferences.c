@@ -58,7 +58,8 @@ XTEE_XT_CALLBACK_FUNC(prefs_dialog_cancel_cb)
 }
 
 void
-xtee_gui_preferences_show_dialog(XteeGuiBasicFormDialog *restrict prefs_dialog)
+xtee_gui_preferences_show_dialog(
+                XteeGuiBasicFormDialog prefs_dialog[restrict static 1])
 {
         static bool is_dialog_ready = false;
         XteeGuiFormField *show_hidden_files_field;

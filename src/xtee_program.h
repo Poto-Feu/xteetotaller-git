@@ -43,19 +43,19 @@ typedef struct XteeProgram {
         bool is_force_vsync_on;
 } XteeProgram;
 
-void xtee_init_program(XteeProgram *program,
-                const char* id, const char *exe_path);
-void xtee_free_program(XteeProgram *program);
-void xtee_program_add_argument(XteeProgram *restrict program,
-                const char *restrict arg_str);
-void xtee_program_remove_argument(XteeProgram *program, size_t i);
-void xtee_program_add_env_var(XteeProgram *restrict program,
-                const char *restrict env_name,
-                const char *restrict env_value);
+void xtee_init_program(XteeProgram program[static 1],
+                const char id[static 1], const char exe_path[static 1]);
+void xtee_free_program(XteeProgram program[static 1]);
+void xtee_program_add_argument(XteeProgram program[restrict static 1],
+                const char arg_str[restrict static 1]);
+void xtee_program_remove_argument(XteeProgram program[static 1], size_t i);
+void xtee_program_add_env_var(XteeProgram program[restrict static 1],
+                const char env_name[restrict static 1],
+                const char env_value[restrict static 1]);
 
 /* On success, 0 is returned and error_str is left untouched.
  * Else, error_str will be set to point to a string with the error message. */
-int xtee_program_set_executable_path(XteeProgram *program,
+int xtee_program_set_executable_path(XteeProgram program[static 1],
                 const char *exe_path, char **error_str);
 
 #endif

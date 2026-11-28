@@ -41,17 +41,19 @@ Display *xtee_gui_get_display(void);
 
 Widget xtee_gui_get_textfield_child_widget(Widget);
 char *xtee_gui_get_textfield_child_string(Widget);
-void xtee_gui_set_dialog_title_message(Widget dialog, char *title, char *msg);
+void xtee_gui_set_dialog_title_message(Widget dialog,
+                char title[static 1], char msg[static 1]);
 
 XTEE_XT_CALLBACK_FUNC(xtee_gui_reset_message_area_string);
 #define xtee_gui_reset_message_area_string_CALL \
         xtee_gui_reset_message_area_string(NULL, NULL, NULL)
 
-Widget xtee_create_FileSelectionDialog(Widget parent, char *dialog_name,
-                char *dialog_title, unsigned char file_type_mask);
+Widget xtee_create_FileSelectionDialog(Widget parent,
+                char dialog_name[static 1], char dialog_title[static 1],
+                unsigned char file_type_mask);
 
 inline XmString
-xtee_new_XmString(char *s)
+xtee_new_XmString(char s[static 1])
 {
         return XmStringCreateLocalized(s);
 }

@@ -1,3 +1,7 @@
+2026-11-28
+* Use [static 1] length for even more array function parameters
+* Set next version in README to 0.3
+
 2026-11-27
 * Add man page
 * Set next version to 0.3

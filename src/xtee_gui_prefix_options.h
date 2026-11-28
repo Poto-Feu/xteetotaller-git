@@ -22,6 +22,6 @@
 #include "xtee_gui_form.h"
 
 void xtee_gui_show_prefix_options_dialog(Widget main_win,
-                XteeGuiBasicFormDialog *dialog);
+                XteeGuiBasicFormDialog dialog[static 1]);
 
 #endif

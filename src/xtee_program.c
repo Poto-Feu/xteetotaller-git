@@ -22,7 +22,8 @@
 #include "xtee_utils.h"
 
 void
-xtee_init_program(XteeProgram *program, const char* id, const char *exe_path)
+xtee_init_program(XteeProgram program[static 1],
+                const char id[static 1], const char exe_path[static 1])
 {
         program->id = XteeString_create_from_charstring(id);
         program->exe_path = XteeString_create_from_charstring(exe_path);
@@ -39,7 +40,7 @@ xtee_init_program(XteeProgram *program, const char* id, const char *exe_path)
 }
 
 void
-xtee_free_program(XteeProgram *program)
+xtee_free_program(XteeProgram program[static 1])
 {
         XteeString_free(program->id);
         XteeString_free(program->exe_path);
@@ -52,31 +53,31 @@ xtee_free_program(XteeProgram *program)
 }
 
 void
-xtee_program_add_argument(XteeProgram *restrict program,
-                const char *restrict arg_str)
+xtee_program_add_argument(XteeProgram program[restrict static 1],
+                const char arg_str[restrict static 1])
 {
         print_info("Adding program command line argument.");
         xtee_add_charstring_to_XteeStringList(&program->args_list, arg_str);
 }
 
 void
-xtee_program_remove_argument(XteeProgram *program, size_t i)
+xtee_program_remove_argument(XteeProgram program[static 1], size_t i)
 {
         print_info("Removing program command line argument.");
         xtee_remove_string_in_XteeStringList(&program->args_list, i);
 }
 
 void
-xtee_program_add_env_var(XteeProgram *restrict program,
-                const char *restrict env_name,
-                const char *restrict env_value)
+xtee_program_add_env_var(XteeProgram program[restrict static 1],
+                const char env_name[restrict static 1],
+                const char env_value[restrict static 1])
 {
         xtee_env_data_add_var_to_handler(&program->env_data,
                         env_name, env_value);
 }
 
 int
-xtee_program_set_executable_path(XteeProgram *program,
+xtee_program_set_executable_path(XteeProgram program[static 1],
                 const char *exe_path, char **error_str)
 {
         XteeString exe_path_xteestr = { 0 };

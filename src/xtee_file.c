@@ -65,7 +65,7 @@ xtee_is_windows_illegal_character(char c)
 #define E_LFANEW_LOCATION 0x3C
 
 int
-xtee_get_executable_type(enum XteeExecutableType *type,
+xtee_get_executable_type(enum XteeExecutableType type[static 1],
                 const XteeConstString cstr)
 {
         unsigned char dos_header_buf[E_LFANEW_LOCATION + 4];
@@ -179,7 +179,7 @@ xtee_is_file_msi(const XteeConstString cstr)
 }
 
 enum XteeDirStatus
-xtee_get_dir_status(const char *path)
+xtee_get_dir_status(const char path[static 1])
 {
         DIR *dir = NULL;
         const struct dirent *dir_entry;
@@ -222,7 +222,7 @@ xtee_get_dir_status(const char *path)
 }
 
 bool
-xtee_does_dir_exist(const char *path)
+xtee_does_dir_exist(const char path[static 1])
 {
         struct stat buf;
 
@@ -231,7 +231,7 @@ xtee_does_dir_exist(const char *path)
 
 int
 xtee_file_get_dir_files_list(XteeConstString dir_path,
-                XteeStringList *list)
+                XteeStringList list[static 1])
 {
         const size_t start_listcapacity = 5;
         DIR *dir = NULL;
@@ -290,7 +290,7 @@ xtee_file_get_dir_files_list(XteeConstString dir_path,
 }
 
 bool
-xtee_is_file_regular(const char *path)
+xtee_is_file_regular(const char path[static 1])
 {
         struct stat sb;
 
@@ -303,7 +303,7 @@ xtee_is_file_regular(const char *path)
 }
 
 bool
-xtee_is_file_directory(const char *path)
+xtee_is_file_directory(const char path[static 1])
 {
         struct stat sb;
 
@@ -316,7 +316,8 @@ xtee_is_file_directory(const char *path)
 }
 
 int
-xtee_file_copy(const char *restrict dest, const char *restrict file_path)
+xtee_file_copy(const char dest[restrict static 1],
+                const char file_path[restrict static 1])
 {
         FILE *input_f;
         FILE *output_f;

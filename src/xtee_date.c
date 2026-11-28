@@ -22,7 +22,7 @@
 #include <stdio.h>
 
 void
-xtee_date_set_to_current_day(XteeDate *date)
+xtee_date_set_to_current_day(XteeDate date[static 1])
 {
         const struct tm *current_time;
         time_t t;

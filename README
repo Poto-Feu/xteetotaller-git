@@ -1,5 +1,5 @@
 xteetotaller is a Wine prefix manager.
-Current version is 0.2.
+Current version is 0.3.
 This software is still in Alpha state, use at your own risk.
 
 The only required dependencies are Motif and standard X11 libraries.

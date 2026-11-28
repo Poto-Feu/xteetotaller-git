@@ -143,7 +143,8 @@ XTEE_XT_CALLBACK_FUNC(new_program_cancel_cb)
 }
 
 void
-xtee_gui_new_program_show_dialog(XteeGuiBasicFormDialog *new_program_dialog)
+xtee_gui_new_program_show_dialog(
+                XteeGuiBasicFormDialog new_program_dialog[static 1])
 {
         static bool is_dialog_ready = false;
 

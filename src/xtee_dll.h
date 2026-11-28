@@ -44,10 +44,11 @@ typedef struct XteeDllOverrideList {
         size_t capacity;
 } XteeDllOverrideList;
 
-void xtee_dll_add_override_to_list(XteeDllOverrideList *list,
+void xtee_dll_add_override_to_list(XteeDllOverrideList list[static 1],
                 XteeConstString dll_name, enum XteeDllOverrideType type);
 /* NULL is returned if list has no items */
-char *xtee_dll_get_WINEDLLOVERRIDES_string(const XteeDllOverrideList *list);
-void xtee_dll_free_list(XteeDllOverrideList *list);
+char *xtee_dll_get_WINEDLLOVERRIDES_string(
+                const XteeDllOverrideList list[static 1]);
+void xtee_dll_free_list(XteeDllOverrideList list[static 1]);
 
 #endif

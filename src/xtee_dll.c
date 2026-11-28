@@ -20,7 +20,7 @@
 #include "xtee_utils.h"
 
 void
-xtee_dll_add_override_to_list(XteeDllOverrideList *list,
+xtee_dll_add_override_to_list(XteeDllOverrideList list[static 1],
                 XteeConstString dll_name, enum XteeDllOverrideType type)
 {
         const size_t start_capacity = 4;
@@ -41,7 +41,7 @@ xtee_dll_add_override_to_list(XteeDllOverrideList *list,
 }
 
 char *
-xtee_dll_get_WINEDLLOVERRIDES_string(const XteeDllOverrideList *list)
+xtee_dll_get_WINEDLLOVERRIDES_string(const XteeDllOverrideList list[static 1])
 {
         const char b_str[] = "=b";
         const char n_str[] = "=n";
@@ -136,7 +136,7 @@ xtee_dll_get_WINEDLLOVERRIDES_string(const XteeDllOverrideList *list)
 }
 
 void
-xtee_dll_free_list(XteeDllOverrideList *list)
+xtee_dll_free_list(XteeDllOverrideList list[static 1])
 {
         for (size_t i = 0; i < list->n; ++i) {
                 XteeString_free(list->block[i].name);

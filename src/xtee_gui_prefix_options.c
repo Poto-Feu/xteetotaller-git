@@ -98,7 +98,8 @@ XTEE_XT_CALLBACK_FUNC(prefix_options_dialog_cancel_cb)
 }
 
 static void
-set_and_show_install_dxvk_working_dialog(Widget parent, char *title, char *msg)
+set_and_show_install_dxvk_working_dialog(Widget parent, char title[static 1],
+                char msg[static 1])
 {
         if (!install_dxvk_working_dialog) {
                 Arg args[] = {
@@ -128,7 +129,8 @@ hide_install_dxvk_working_dialog(void)
 
 static int
 xtee_gui_install_dxvk(const XteeGuiBasicFormDialog *dialog,
-                XteePrefix *restrict prefix, const char *restrict dxvk_str)
+                XteePrefix prefix[restrict static 1],
+                const char dxvk_str[restrict static 1])
 {
         const XteeDxvkVersionData *dxvk_data;
 
@@ -150,7 +152,7 @@ xtee_gui_install_dxvk(const XteeGuiBasicFormDialog *dialog,
 }
 
 static void
-set_installed_dxvk_field(const XteeGuiBasicFormDialog *dialog)
+set_installed_dxvk_field(const XteeGuiBasicFormDialog dialog[static 1])
 {
         XteePrefix *loaded_prefix;
         XteeGuiFormField *install_dxvk_field;
@@ -219,7 +221,8 @@ XTEE_XT_CALLBACK_FUNC(dxvk_version_selection_box_cb)
 }
 
 static int
-xtee_gui_remove_dxvk(const XteeGuiBasicFormDialog *dialog, XteePrefix *prefix)
+xtee_gui_remove_dxvk(const XteeGuiBasicFormDialog dialog[static 1],
+                XteePrefix prefix[static 1])
 {
         if (xtee_prefix_remove_dxvk(prefix) != 0) {
                 return -1;
@@ -406,7 +409,7 @@ XTEE_XT_CALLBACK_FUNC(prefix_options_change_wine_cb)
 }
 
 static void
-set_change_wine_string(const XteeGuiBasicFormDialog *dialog)
+set_change_wine_string(const XteeGuiBasicFormDialog dialog[static 1])
 {
         XteeGuiFormField *change_wine_field;
         const XteeGuiStringAndButtonForm *form_data;
@@ -421,7 +424,7 @@ set_change_wine_string(const XteeGuiBasicFormDialog *dialog)
 
 void
 xtee_gui_show_prefix_options_dialog(Widget main_win,
-                XteeGuiBasicFormDialog *dialog)
+                XteeGuiBasicFormDialog dialog[static 1])
 {
         static bool is_dialog_ready = false;
         XteePrefix *loaded_prefix;

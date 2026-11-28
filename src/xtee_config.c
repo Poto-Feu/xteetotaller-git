@@ -63,7 +63,7 @@ static const char *config_file_format_error = "Configuration file formatting "
 static const char *config_file_read_error = "Configuration file read error.";
 
 static XteeConfigurationEntry *
-xtee_config_get_entry(const char *name)
+xtee_config_get_entry(const char name[static 1])
 {
         size_t name_len;
 
@@ -84,8 +84,8 @@ xtee_config_get_entry(const char *name)
 }
 
 int
-xtee_config_read_variable_line(char *name, char *value, size_t max_name_len,
-                size_t max_value_len, FILE *file)
+xtee_config_read_variable_line(char *name, char *value,
+                size_t max_name_len, size_t max_value_len, FILE file[static 1])
 {
         int c;
         int is_end = 0, has_found_semi_colon = 0;
@@ -177,8 +177,8 @@ xtee_config_read_variable_line(char *name, char *value, size_t max_name_len,
 
 /* If a non-zero value is returned, the configuration entry does not exist. */
 static int
-xtee_config_set_entry_value(const char *restrict name,
-                const char *restrict val)
+xtee_config_set_entry_value(const char name[restrict static 1],
+                const char val[restrict static 1])
 {
         XteeConfigurationEntry *entry;
         char *val_buf;
@@ -201,7 +201,7 @@ xtee_config_set_entry_value(const char *restrict name,
  * If 0 is returned, check if EOF is reached. */
 static int
 xtee_config_read_file_value(char *var_name, char *var_value,
-                FILE *config_file)
+                FILE config_file[static 1])
 {
         if (xtee_config_read_variable_line(var_name, var_value,
                                 XTEE_VAR_NAME_MAX_LEN,
@@ -262,7 +262,7 @@ error_rtrn:
 }
 
 int
-xtee_write_config_entry(FILE *f, const XteeConfigurationEntry entry)
+xtee_write_config_entry(FILE f[static 1], const XteeConfigurationEntry entry)
 {
         const char *write_error_str = "Cannot write configuration entry.";
         size_t write_len;
@@ -355,7 +355,7 @@ xtee_config_free(void)
 }
 
 char *
-xtee_config_get_entry_value(const char *name)
+xtee_config_get_entry_value(const char name[static 1])
 {
         const XteeConfigurationEntry *entry;
 
@@ -367,8 +367,8 @@ xtee_config_get_entry_value(const char *name)
 }
 
 void
-xtee_config_set_entry_value_and_write(const char *restrict name,
-                const char *restrict val)
+xtee_config_set_entry_value_and_write(const char name[restrict static 1],
+                const char val[restrict static 1])
 {
         int r;
 

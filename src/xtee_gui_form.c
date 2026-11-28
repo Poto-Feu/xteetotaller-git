@@ -34,16 +34,17 @@
 #include <Xm/ToggleBG.h>
 
 extern inline void reset_XteeGuiBasicFormDialog_fields(
-                XteeGuiBasicFormDialog *dialog);
+                XteeGuiBasicFormDialog dialog[static 1]);
 extern inline void manage_XteeGuiBasicFormDialog(
-                XteeGuiBasicFormDialog *dialog);
+                XteeGuiBasicFormDialog dialog[static 1]);
 extern inline void unmanage_XteeGuiBasicFormDialog(
-                XteeGuiBasicFormDialog *dialog);
+                XteeGuiBasicFormDialog dialog[static 1]);
 
 static const int field_widget_margin = 10;
 
 static Widget
-create_gui_form_field_label(Widget form, char *label_name, char *label_str)
+create_gui_form_field_label(Widget form, char label_name[static 1],
+                char label_str[static 1])
 {
         XmString tmp_str = xtee_new_XmString(label_str);
         Widget label;
@@ -60,10 +61,10 @@ create_gui_form_field_label(Widget form, char *label_name, char *label_str)
 }
 
 static void
-create_gui_label_text_form(XteeGuiLabelTextForm *form_data, Widget parent,
-                char *form_name,
-                char *label_name, char *label_str,
-                const char *text_name, int text_left_margin)
+create_gui_label_text_form(XteeGuiLabelTextForm form_data[static 1],
+                Widget parent, char form_name[static 1],
+                char label_name[static 1], char label_str[static 1],
+                const char text_name[static 1], int text_left_margin)
 {
         form_data->form = XmCreateForm(parent, form_name, NULL, 0);
         form_data->label = create_gui_form_field_label(form_data->form,
@@ -82,7 +83,7 @@ create_gui_label_text_form(XteeGuiLabelTextForm *form_data, Widget parent,
 }
 
 static void
-reset_gui_label_text_form(XteeGuiLabelTextForm *f)
+reset_gui_label_text_form(XteeGuiLabelTextForm f[static 1])
 {
         XtVaSetValues(f->text, XmNvalue, "", NULL);
 }
@@ -123,11 +124,10 @@ XTEE_XT_CALLBACK_FUNC(ltpf_file_selection_btns_cb)
 }
 
 static void
-create_gui_ltpf(XteeGuiLTPF *form_data, Widget parent,
-                char *form_name,
-                char *label_name, char *label_str,
-                const char *text_name, int text_margin,
-                unsigned char file_type_mask)
+create_gui_ltpf(XteeGuiLTPF form_data[static 1], Widget parent,
+                char form_name[static 1], char label_name[static 1],
+                char label_str[static 1], const char text_name[static 1],
+                int text_margin, unsigned char file_type_mask)
 {
         XmString tmp_str;
 
@@ -177,14 +177,14 @@ create_gui_ltpf(XteeGuiLTPF *form_data, Widget parent,
 }
 
 static void
-reset_gui_ltpf(XteeGuiLTPF *f)
+reset_gui_ltpf(XteeGuiLTPF f[static 1])
 {
         XtVaSetValues(f->text, XmNvalue, "", NULL);
 }
 
 static void
-create_gui_toggle_field(Widget *toggle_g, Widget parent,
-                char *field_name, char *label_str)
+create_gui_toggle_field(Widget toggle_g[static 1], Widget parent,
+                char field_name[static 1], char label_str[static 1])
 {
         XmString tmp_str;
 
@@ -205,7 +205,7 @@ is_form_field_type_correct(enum XteeGuiFormFieldType type)
 }
 
 char *
-get_XteeGuiFormField_string_value(XteeGuiFormField *field)
+get_XteeGuiFormField_string_value(XteeGuiFormField field[static 1])
 {
         if (field->type == XTEE_GUI_FORM_FIELD_LABELTEXT) {
                 return XmTextFieldGetString(field->data.ltf.text);
@@ -221,7 +221,7 @@ get_XteeGuiFormField_string_value(XteeGuiFormField *field)
 }
 
 void
-reset_XteeGuiFormField(XteeGuiFormField *field)
+reset_XteeGuiFormField(XteeGuiFormField field[static 1])
 {
         switch (field->type) {
                 case XTEE_GUI_FORM_FIELD_LABELTEXT:
@@ -244,7 +244,7 @@ reset_XteeGuiFormField(XteeGuiFormField *field)
 }
 
 static Widget
-get_XteeGuiFormField_widget(XteeGuiFormField *field)
+get_XteeGuiFormField_widget(XteeGuiFormField field[static 1])
 {
         enum XteeGuiFormFieldType type;
 
@@ -261,9 +261,10 @@ get_XteeGuiFormField_widget(XteeGuiFormField *field)
 
 /* PushButtons and RowColumn widgets are managed at creation. */
 static void
-add_ok_cancel_buttons_to_form_dialog(Widget form, Widget *ok_cancel_column,
-                Widget *ok_btn,
-                Widget *cancel_btn)
+add_ok_cancel_buttons_to_form_dialog(Widget form,
+                Widget ok_cancel_column[static 1],
+                Widget ok_btn[static 1],
+                Widget cancel_btn[static 1])
 {
         *ok_cancel_column = XtVaCreateWidget("ok_cancel_column",
                         xmRowColumnWidgetClass, form,
@@ -297,8 +298,8 @@ add_ok_cancel_buttons_to_form_dialog(Widget form, Widget *ok_cancel_column,
 }
 
 void
-create_XteeGuiBasicFormDialog(XteeGuiBasicFormDialog *dialog, Widget parent,
-                char *name, char *title)
+create_XteeGuiBasicFormDialog(XteeGuiBasicFormDialog dialog[static 1],
+                Widget parent, char name[static 1], char title[static 1])
 {
         create_XteeGuiBasicFormDialog_2(dialog, parent, name, title,
                         XTEE_GUI_BASICFORMDIALOG_DEFAULT_WIDTH,
@@ -306,8 +307,9 @@ create_XteeGuiBasicFormDialog(XteeGuiBasicFormDialog *dialog, Widget parent,
 }
 
 void
-create_XteeGuiBasicFormDialog_2(XteeGuiBasicFormDialog *dialog, Widget parent,
-                char *name, char *title, Dimension width, Dimension height)
+create_XteeGuiBasicFormDialog_2(XteeGuiBasicFormDialog dialog[static 1],
+                Widget parent, char name[static 1], char title[static 1],
+                Dimension width, Dimension height)
 {
         Arg shell_args[] = {
                 { XmNtitle, (XtArgVal)title },
@@ -370,7 +372,7 @@ create_XteeGuiBasicFormDialog_2(XteeGuiBasicFormDialog *dialog, Widget parent,
 }
 
 void
-free_XteeGuiBasicFormDialog(XteeGuiBasicFormDialog *dialog)
+free_XteeGuiBasicFormDialog(XteeGuiBasicFormDialog dialog[static 1])
 {
         for (size_t i = 0; i < dialog->fields_n; ++i) {
                 XteeGuiFormField *field;
@@ -392,7 +394,7 @@ free_XteeGuiBasicFormDialog(XteeGuiBasicFormDialog *dialog)
 }
 
 XteeGuiFormField *
-get_last_XteeGuiFormField_data(XteeGuiBasicFormDialog *dialog)
+get_last_XteeGuiFormField_data(XteeGuiBasicFormDialog dialog[static 1])
 {
         if (!dialog->fields_n) {
                 return NULL;
@@ -401,7 +403,7 @@ get_last_XteeGuiFormField_data(XteeGuiBasicFormDialog *dialog)
 }
 
 static Widget
-get_last_XteeGuiFormField_widget(XteeGuiBasicFormDialog *dialog)
+get_last_XteeGuiFormField_widget(XteeGuiBasicFormDialog dialog[static 1])
 {
         if (!dialog->fields_n) {
                 return NULL;
@@ -412,7 +414,7 @@ get_last_XteeGuiFormField_widget(XteeGuiBasicFormDialog *dialog)
 }
 
 XteeGuiFormField *
-XteeGuiBasicFormDialog_get_field(const XteeGuiBasicFormDialog *dialog,
+XteeGuiBasicFormDialog_get_field(const XteeGuiBasicFormDialog dialog[static 1],
                 size_t i)
 {
         if (i >= dialog->fields_n) {
@@ -446,11 +448,8 @@ set_form_attach_resources(Widget new_w, Widget prev_w)
         }
 }
 
-/* In the future, fields allocation will not grow by one for each field added
- * but will allocate multiple slots at the same time to reduce calls to
- * realloc. */
 static void
-grow_dialog_fields_block_if_needed(XteeGuiBasicFormDialog *dialog)
+grow_dialog_fields_block_if_needed(XteeGuiBasicFormDialog dialog[static 1])
 {
         const size_t start_capacity = 5;
 
@@ -471,8 +470,8 @@ grow_dialog_fields_block_if_needed(XteeGuiBasicFormDialog *dialog)
 
 void
 add_label_text_form_field_to_XteeGuiBasicFormDialog(
-                XteeGuiBasicFormDialog *dialog,
-                char *w_name, char *label_str,
+                XteeGuiBasicFormDialog dialog[static 1],
+                char w_name[static 1], char label_str[static 1],
                 Arg *text_args, unsigned int text_args_n)
 {
         XteeGuiLabelTextForm *form_data;
@@ -504,8 +503,8 @@ add_label_text_form_field_to_XteeGuiBasicFormDialog(
 
 void
 add_ltpf_field_to_XteeGuiBasicFormDialog(
-                XteeGuiBasicFormDialog *dialog,
-                char *w_name, char *label_str,
+                XteeGuiBasicFormDialog dialog[static 1],
+                char w_name[static 1], char label_str[static 1],
                 Arg *text_args, unsigned int text_args_n,
                 Arg *filesel_args, unsigned int filesel_args_n,
                 unsigned char file_type_mask)
@@ -540,8 +539,9 @@ add_ltpf_field_to_XteeGuiBasicFormDialog(
 }
 
 void
-add_toggle_form_field_to_XteeGuiBasicFormDialog(XteeGuiBasicFormDialog *dialog,
-                char *w_name, char *label_str)
+add_toggle_form_field_to_XteeGuiBasicFormDialog(
+                XteeGuiBasicFormDialog dialog[static 1],
+                char w_name[static 1], char label_str[static 1])
 {
         bool is_first_field;
         size_t field_i;
@@ -566,8 +566,9 @@ add_toggle_form_field_to_XteeGuiBasicFormDialog(XteeGuiBasicFormDialog *dialog,
 }
 
 void
-add_radiobox_field_to_XteeGuiBasicFormDialog(XteeGuiBasicFormDialog *dialog,
-                const char *w_name, char *label_str,
+add_radiobox_field_to_XteeGuiBasicFormDialog(
+                XteeGuiBasicFormDialog dialog[static 1],
+                const char w_name[static 1], char label_str[static 1],
                 char **choices_str, unsigned int choices_n)
 {
         XteeGuiRadioBoxForm *form_data;
@@ -617,8 +618,9 @@ add_radiobox_field_to_XteeGuiBasicFormDialog(XteeGuiBasicFormDialog *dialog,
 
 void
 add_dropdownlist_field_to_XteeGuiBasicFormDialog(
-                XteeGuiBasicFormDialog *dialog, const char *w_name,
-                char *label_str, XteeStringList choices_strs)
+                XteeGuiBasicFormDialog dialog[static 1],
+                const char w_name[static 1], char label_str[static 1],
+                XteeStringList choices_strs)
 {
         XmStringTable items_table = NULL;
         XteeGuiDropDownListForm *form_data;
@@ -669,9 +671,10 @@ add_dropdownlist_field_to_XteeGuiBasicFormDialog(
 
 void
 add_list_buttons_field_to_XteeGuiBasicFormDialog(
-                XteeGuiBasicFormDialog *dialog, const char *w_name,
-                char *label_str, XteeStringList buttons_names,
-                char **buttons_strs, bool are_btns_enabled)
+                XteeGuiBasicFormDialog dialog[static 1],
+                const char w_name[static 1], char label_str[static 1],
+                XteeStringList buttons_names, char **buttons_strs,
+                bool are_btns_enabled)
 {
         Arg args[] = {
                 { XmNselectionPolicy, XmSINGLE_SELECT },
@@ -764,9 +767,10 @@ add_list_buttons_field_to_XteeGuiBasicFormDialog(
 
 void
 add_string_and_button_field_to_XteeGuiBasicFormDialog(
-                XteeGuiBasicFormDialog *dialog, const char *w_name,
-                char *label_str, const char *string_name, char *string_str,
-                const char *button_name, char *button_str,
+                XteeGuiBasicFormDialog dialog[static 1],
+                const char w_name[static 1], char label_str[static 1],
+                const char string_name[static 1], char string_str[static 1],
+                const char button_name[static 1], char button_str[static 1],
                 XTEE_XT_CALLBACK_FUNC_PTR(button_cb), void *client_data)
 {
         XteeGuiStringAndButtonForm *form_data;
@@ -821,13 +825,14 @@ add_string_and_button_field_to_XteeGuiBasicFormDialog(
 }
 
 void
-XteeGuiLabelTextForm_set_text_string(XteeGuiLabelTextForm *form, char *s)
+XteeGuiLabelTextForm_set_text_string(XteeGuiLabelTextForm form[static 1],
+                char *s)
 {
         XmTextFieldSetString(form->text, s);
 }
 
 void
-XteeGuiRadioBoxForm_add_callback(XteeGuiRadioBoxForm *radiobox_form,
+XteeGuiRadioBoxForm_add_callback(XteeGuiRadioBoxForm radiobox_form[static 1],
                 void (*cb_func)(Widget, XtPointer, XtPointer))
 {
         for (unsigned int i = 0; i < (unsigned int)radiobox_form->choices_n;
@@ -842,7 +847,8 @@ XteeGuiRadioBoxForm_add_callback(XteeGuiRadioBoxForm *radiobox_form,
 }
 
 void
-XteeGuiListButtonsForm_button_set_sensitive(XteeGuiListButtonsForm *form,
+XteeGuiListButtonsForm_button_set_sensitive(
+                XteeGuiListButtonsForm form[static 1],
                 size_t button_i, Boolean sensitive)
 {
         if (button_i >= form->buttons_n) {

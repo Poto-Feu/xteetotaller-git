@@ -50,20 +50,21 @@ typedef struct XteeConfigurationEntryList {
  * If either max_name_len or max_val_len is lower than 3, behavior is
  * undefined. */
 int xtee_config_read_variable_line(char *name, char *value,
-                size_t max_name_len, size_t max_val_len, FILE* file);
+                size_t max_name_len, size_t max_val_len, FILE file[static 1]);
 
-int xtee_write_config_entry(FILE *f, const XteeConfigurationEntry entry);
+int xtee_write_config_entry(FILE f[static 1],
+                const XteeConfigurationEntry entry);
 
 int xtee_config_init(XteeConstString xtee_dir_path);
 void xtee_config_free(void);
 
 /* If NULL is returned, the configuration entry does not exist.
  * DO NOT free the returned pointer as it points to the entry string. */
-char *xtee_config_get_entry_value(const char *name);
+char *xtee_config_get_entry_value(const char name[static 1]);
 
 /* If the entry does not exist, it prints an error message but returns 0.
  * Calls exit(-1) on writing errors. */
-void xtee_config_set_entry_value_and_write(const char *restrict name,
-                const char *restrict val);
+void xtee_config_set_entry_value_and_write(const char name[restrict static 1],
+                const char val[restrict static 1]);
 
 #endif

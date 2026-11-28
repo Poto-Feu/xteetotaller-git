@@ -125,7 +125,7 @@ static const int remove_program_btn_i = 3;
 static Widget main_working_dialog = NULL;
 
 char *
-XmString_to_char_str(XmString *xmstr)
+XmString_to_char_str(XmString xmstr[static 1])
 {
         return (char *)XmStringUnparse(*xmstr, XmFONTLIST_DEFAULT_TAG,
                         XmCHARSET_TEXT, XmCHARSET_TEXT,
@@ -133,7 +133,7 @@ XmString_to_char_str(XmString *xmstr)
 }
 
 static void
-set_and_show_main_working_dialog(char *title, char *msg)
+set_and_show_main_working_dialog(char title[static 1], char msg[static 1])
 {
         if (!main_working_dialog) {
                 Arg args[5];
@@ -159,7 +159,7 @@ hide_main_working_dialog(void)
 }
 
 void
-xtee_gui_set_motif_label_string(Widget w, char *s)
+xtee_gui_set_motif_label_string(Widget w, char s[static 1])
 {
         XmString xmstr;
 
@@ -178,7 +178,7 @@ XTEE_XT_CALLBACK_FUNC(destroy_dialog_cb)
 
 /* args array must have a minimum size of 10 just to be safe. */
 static void
-set_message_dialog_args(Arg args[10], unsigned int *n,
+set_message_dialog_args(Arg args[10], unsigned int n[static 1],
                 XmString dialog_title, XmString dialog_text)
 {
         *n = 0;
@@ -194,7 +194,7 @@ set_message_dialog_args(Arg args[10], unsigned int *n,
 /* functions name prefixed with "gui_" to distinguish them from xtee_error
  * functions */
 static void
-gui_print_message_dialog(char *msg, Widget parent, unsigned char type)
+gui_print_message_dialog(char msg[static 1], Widget parent, unsigned char type)
 {
         Arg args[10];
         Widget dialog;
@@ -251,32 +251,32 @@ gui_print_message_dialog(char *msg, Widget parent, unsigned char type)
 }
 
 void
-gui_print_error_dialog(char *msg, Widget parent)
+gui_print_error_dialog(char msg[static 1], Widget parent)
 {
         gui_print_message_dialog(msg, parent, XmDIALOG_ERROR);
 }
 
 void
-gui_print_error_log_and_dialog(char *msg, Widget parent)
+gui_print_error_log_and_dialog(char msg[static 1], Widget parent)
 {
         print_error(msg);
         gui_print_error_dialog(msg, parent);
 }
 
 void
-gui_print_warning_dialog(char *msg, Widget parent)
+gui_print_warning_dialog(char msg[static 1], Widget parent)
 {
         gui_print_message_dialog(msg, parent, XmDIALOG_WARNING);
 }
 
 void
-gui_print_info_dialog(char *msg, Widget parent)
+gui_print_info_dialog(char msg[static 1], Widget parent)
 {
         gui_print_message_dialog(msg, parent, XmDIALOG_INFORMATION);
 }
 
 void
-xtee_gui_set_message_area_string(char *s)
+xtee_gui_set_message_area_string(char s[static 1])
 {
         xtee_gui_set_motif_label_string(main_gui_data.message_area_label, s);
 }
@@ -402,7 +402,7 @@ refresh_prefix_gui(void)
  * be set.
  * This is mainly for use with wine utilities such as winecfg. */
 static XteeEnvDataHandler
-xtee_gui_set_env_data_handler(const XteePrefix *prefix,
+xtee_gui_set_env_data_handler(const XteePrefix prefix[static 1],
                 XteeProgram *program, bool is_winetricks)
 {
         char *winedlloverrides_str;
@@ -576,7 +576,7 @@ XTEE_XT_CALLBACK_FUNC(program_info_dialog_unmap_cb)
 }
 
 static Widget
-create_program_info_dialog(const XteeProgram *program)
+create_program_info_dialog(const XteeProgram program[static 1])
 {
         const char *strs_block[] = {
                 "Id: ", program->id.s, "\n",
@@ -762,7 +762,8 @@ XTEE_XT_CALLBACK_FUNC(remove_program_btn_cb)
 }
 
 static void
-create_gui_programs_frame(XteeWorkAreaStruct *wa_struct, Widget parent)
+create_gui_programs_frame(XteeWorkAreaStruct wa_struct[static 1],
+                Widget parent)
 {
         Arg args[5];
         Cardinal n = 0;
@@ -863,7 +864,8 @@ create_gui_programs_frame(XteeWorkAreaStruct *wa_struct, Widget parent)
 }
 
 static int
-fork_exec_run_executable(const XteePrefix *prefix, XteeString path_str)
+fork_exec_run_executable(const XteePrefix prefix[static 1],
+                XteeString path_str)
 {
         XteeEnvDataHandler env_data_handler;
         char *args[3];
@@ -885,7 +887,7 @@ fork_exec_run_executable(const XteePrefix *prefix, XteeString path_str)
 }
 
 static void
-create_gui_prefix_frame(XteeWorkAreaStruct *wa_struct, Widget parent)
+create_gui_prefix_frame(XteeWorkAreaStruct wa_struct[static 1], Widget parent)
 {
         unsigned int button_lr_margin = 5;
         XmString tmp_str;
@@ -943,7 +945,7 @@ create_gui_work_area(Widget main_win)
 }
 
 int
-xtee_gui_load_prefix(const char *prefix_id, Widget parent)
+xtee_gui_load_prefix(const char prefix_id[static 1], Widget parent)
 {
         XteePrefix tmp_prefix;
         XteePrefix *current_prefix;
@@ -1354,9 +1356,9 @@ XTEE_XT_CALLBACK_FUNC(prefix_menu_cb)
 }
 
 static void
-xtee_gui_run_wine_utility(char *tool_exe_name,
-                char *working_dialog_title,
-                char *working_dialog_text)
+xtee_gui_run_wine_utility(char tool_exe_name[static 1],
+                char working_dialog_title[static 1],
+                char working_dialog_text[static 1])
 {
         char *exec_args[2];
         XteeEnvDataHandler env_data_handler;
@@ -1793,7 +1795,7 @@ create_xtee_render_table(void)
 }
 
 void
-xtee_gui_init(int *argc, char *argv[])
+xtee_gui_init(int argc[static 1], char *argv[])
 {
         const Screen *screen;
         int screen_width, screen_height;
@@ -1941,7 +1943,7 @@ xtee_gui_get_main_win(void)
 }
 
 static int
-xtee_gui_exec(char *pathname, char **args, size_t args_n,
+xtee_gui_exec(char pathname[static 1], char **args, size_t args_n,
                 const XteeEnvData *env_data, size_t env_data_n)
 {
         char **exec_args;
@@ -1988,7 +1990,7 @@ xtee_gui_handle_busy_events(void)
 }
 
 int
-xtee_gui_fork_exec(char *pathname, char **args, size_t args_n,
+xtee_gui_fork_exec(char pathname[static 1], char **args, size_t args_n,
                 const XteeEnvData *env_data, size_t env_data_n)
 {
         pid_t pid;
@@ -2026,7 +2028,7 @@ xtee_gui_fork_exec(char *pathname, char **args, size_t args_n,
 }
 
 int
-xtee_gui_get_selected_program_string(XteeString *str)
+xtee_gui_get_selected_program_string(XteeString str[static 1])
 {
         XteePrefix *loaded_prefix;
         unsigned int *list_positions;

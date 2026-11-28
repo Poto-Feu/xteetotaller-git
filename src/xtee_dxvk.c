@@ -36,10 +36,9 @@ is_file_name_dll(XteeConstString str)
 }
 
 static void
-add_dxvk_dlls_to_list(XteeStringList *dlls_list,
+add_dxvk_dlls_to_list(XteeStringList dlls_list[static 1],
                 XteeConstString parent_dir, XteeStringList files_list)
 {
-
         for (size_t i = 0; i < files_list.n; ++i) {
                 XteeConstString current_file_str;
                 const char *info_strs[4];
@@ -241,7 +240,7 @@ xtee_dxvk_get_ids(void)
 }
 
 XteeDxvkVersionData *
-xtee_dxvk_get_data(const char *id)
+xtee_dxvk_get_data(const char id[static 1])
 {
         for (size_t i = 0; i < dxvk_versions_data.n; ++i) {
                 XteeDxvkVersionData *version_data;

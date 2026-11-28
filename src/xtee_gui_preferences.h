@@ -21,6 +21,7 @@
 
 #include "xtee_gui_form.h"
 
-void xtee_gui_preferences_show_dialog(XteeGuiBasicFormDialog *prefs_dialog);
+void xtee_gui_preferences_show_dialog(
+                XteeGuiBasicFormDialog prefs_dialog[restrict static 1]);
 
 #endif

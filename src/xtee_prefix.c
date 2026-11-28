@@ -72,7 +72,7 @@ xtee_prefixes_init(void)
 }
 
 void
-xtee_free_prefix_struct(XteePrefix *prefix)
+xtee_free_prefix_struct(XteePrefix prefix[static 1])
 {
         XteeString_free(prefix->id);
         XteeString_free(prefix->wineprefix_dir);
@@ -102,7 +102,7 @@ xtee_prefixes_free(void)
 }
 
 void
-init_XteePrefix(XteePrefix *prefix)
+init_XteePrefix(XteePrefix prefix[static 1])
 {
         prefix->id.s = NULL;
         prefix->id.n = 0;
@@ -117,7 +117,7 @@ init_XteePrefix(XteePrefix *prefix)
 }
 
 void
-free_XteePrefixIdBlock(XteePrefixIdBlock *block)
+free_XteePrefixIdBlock(XteePrefixIdBlock block[static 1])
 {
         for (size_t i = 0; i < block->n; ++i) {
                 XteeString_free(block->data[i]);
@@ -127,14 +127,15 @@ free_XteePrefixIdBlock(XteePrefixIdBlock *block)
 }
 
 static XteeString
-get_prefix_config_file_path(const char *prefix_data_dir_path)
+get_prefix_config_file_path(const char prefix_data_dir_path[static 1])
 {
         return XteeString_merge_char_strings(prefix_data_dir_path,
                         "config");
 }
 
 static int
-write_prefix_config_file(XteePrefix *prefix, const char *prefix_data_dir_path)
+write_prefix_config_file(XteePrefix prefix[static 1],
+                const char prefix_data_dir_path[static 1])
 {
         XteeConfigurationEntry conf_entries[] = {
                 { "wineprefix_dir", prefix->wineprefix_dir.s },
@@ -252,7 +253,8 @@ get_prefix_data_programs_dir(XteeConstString prefix_data_dir)
 }
 
 enum XteeNewPrefixCreateStatus
-create_new_prefix(const char *id, const char *dir, const char *wine_version,
+create_new_prefix(const char id[static 1], const char dir[static 1],
+                const char wine_version[static 1],
                 enum XteePrefixArch arch, bool isolate_home)
 {
         XteePrefix new_prefix = { 0 };
@@ -310,7 +312,7 @@ create_new_prefix(const char *id, const char *dir, const char *wine_version,
 }
 
 static void
-print_multiple_config_fields_instances(const char *field_name)
+print_multiple_config_fields_instances(const char field_name[static 1])
 {
         char *msg;
         char warning_suffix[] = " is set more than once - ignoring all "
@@ -325,8 +327,8 @@ print_multiple_config_fields_instances(const char *field_name)
 }
 
 static bool
-is_prefix_compatible_with_wine_version(const XteePrefix *prefix,
-                const XteeWineVersionData *version_data)
+is_prefix_compatible_with_wine_version(const XteePrefix prefix[static 1],
+                const XteeWineVersionData version_data[static 1])
 {
         if (prefix->arch == XTEE_PREFIX_ARCH_WIN32) {
                 return version_data->arch == XTEE_WINE_VERSION_ARCH_X86
@@ -340,7 +342,7 @@ is_prefix_compatible_with_wine_version(const XteePrefix *prefix,
 }
 
 enum XteeLoadPrefixStatus
-xtee_prefix_load(XteePrefix *prefix, const char *id)
+xtee_prefix_load(XteePrefix prefix[static 1], const char id[static 1])
 {
         char var_name[XTEE_PREFIX_VAR_NAME_MAX_LEN];
         char var_value[XTEE_PREFIX_VAR_VALUE_MAX_LEN];
@@ -577,7 +579,7 @@ xtee_prefix_load(XteePrefix *prefix, const char *id)
 }
 
 int
-xtee_prefix_save_config(XteePrefix *prefix)
+xtee_prefix_save_config(XteePrefix prefix[static 1])
 {
         int r;
         XteeString prefix_data_dir;
@@ -589,8 +591,8 @@ xtee_prefix_save_config(XteePrefix *prefix)
 }
 
 static void
-add_item_to_XteePrefixIdBlock(XteePrefixIdBlock *block,
-                const char *restrict id)
+add_item_to_XteePrefixIdBlock(XteePrefixIdBlock block[static 1],
+                const char id[restrict static 1])
 {
         block->data = realloc_or_exit(block->data,
                         (block->n + 1) * sizeof(XteeString));
@@ -601,7 +603,7 @@ add_item_to_XteePrefixIdBlock(XteePrefixIdBlock *block,
 /* The two functions below are not very efficient but since they are called
  * after a GUI interaction, it should not be very noticeable. */
 int
-get_prefixes_ids(XteePrefixIdBlock *block)
+get_prefixes_ids(XteePrefixIdBlock block[static 1])
 {
         const struct dirent *dir_entry;
         DIR *prefixes_dir;
@@ -671,7 +673,8 @@ err_return:
 }
 
 static int
-get_prefix_programs_ids(XteeConstString prefix_id, XteePrefixIdBlock *block)
+get_prefix_programs_ids(XteeConstString prefix_id,
+                XteePrefixIdBlock block[static 1])
 {
         XteeString prefix_data_dir_path, programs_dir_path;
         DIR *programs_dir;
@@ -744,8 +747,7 @@ err_return:
 }
 
 static int
-write_program_config_file(XteeProgram *program,
-                FILE *f)
+write_program_config_file(XteeProgram program[static 1], FILE f[static 1])
 {
         XteeConfigurationEntry conf_entries[] = {
                 { "creation_year", program->creation_date.year },
@@ -829,8 +831,8 @@ write_program_config_file(XteeProgram *program,
 }
 
 static XteeString
-xtee_prefix_get_program_config_path(const XteePrefix *prefix,
-                XteeProgram *program)
+xtee_prefix_get_program_config_path(const XteePrefix prefix[static 1],
+                XteeProgram program[static 1])
 {
         XteeString prefix_data_dir_path;
         XteeString programs_dir_path;
@@ -849,8 +851,8 @@ xtee_prefix_get_program_config_path(const XteePrefix *prefix,
 }
 
 enum
-XteeAddProgramStatus add_program_to_prefix(XteePrefix *prefix,
-                XteeProgram *program)
+XteeAddProgramStatus add_program_to_prefix(XteePrefix prefix[static 1],
+                XteeProgram program[static 1])
 {
         const char *error_str = "Cannot write to program config file.";
         XteeString new_program_config_path;
@@ -894,7 +896,7 @@ XteeAddProgramStatus add_program_to_prefix(XteePrefix *prefix,
 }
 
 int
-xtee_prefix_reload_programs_list(XteePrefix *prefix)
+xtee_prefix_reload_programs_list(XteePrefix prefix[static 1])
 {
         XteePrefixIdBlock ids_block;
 
@@ -929,7 +931,7 @@ get_prefix_arch_from_str(const char *s)
 }
 
 char *
-xtee_prefix_get_WINEDLLOVERRIDES_env_value(const XteePrefix *prefix)
+xtee_prefix_get_WINEDLLOVERRIDES_env_value(const XteePrefix prefix[static 1])
 {
         XteeDllOverrideList overrides_list = { 0 };
         XteeStringList dlls_list = { 0 };
@@ -1004,9 +1006,9 @@ xtee_prefix_get_WINEDLLOVERRIDES_env_value(const XteePrefix *prefix)
 }
 
 static int
-read_program_config_file(XteeProgram *restrict program,
-                const char *restrict program_config_path,
-                enum XteeGetProgramDataStatus *status)
+read_program_config_file(XteeProgram program[restrict static 1],
+                const char program_config_path[restrict static 1],
+                enum XteeGetProgramDataStatus status[restrict static 1])
 {
         char var_name[XTEE_PREFIX_VAR_NAME_MAX_LEN];
         char var_value[XTEE_PREFIX_VAR_VALUE_MAX_LEN];
@@ -1201,8 +1203,9 @@ out_of_conditions:
 }
 
 XteeProgram *
-xtee_prefix_get_program_data(const XteePrefix *prefix, const char *program_id,
-                enum XteeGetProgramDataStatus *status)
+xtee_prefix_get_program_data(const XteePrefix prefix[static 1],
+                const char program_id[static 1],
+                enum XteeGetProgramDataStatus status[static 1])
 {
         const char *program_config_strs[] = { prefixes_data_dir_path.s,
                 "/", prefix->id.s, "/programs/", program_id, NULL };
@@ -1224,7 +1227,8 @@ xtee_prefix_get_program_data(const XteePrefix *prefix, const char *program_id,
 }
 
 int
-xtee_prefix_save_program(XteePrefix *prefix, XteeProgram *program)
+xtee_prefix_save_program(XteePrefix prefix[static 1],
+                XteeProgram program[static 1])
 {
         XteeString program_config_path;
         FILE *f;
@@ -1242,8 +1246,8 @@ xtee_prefix_save_program(XteePrefix *prefix, XteeProgram *program)
 }
 
 int
-xtee_prefix_install_dxvk(XteePrefix *prefix,
-                const XteeDxvkVersionData *dxvk_data)
+xtee_prefix_install_dxvk(XteePrefix prefix[static 1],
+                const XteeDxvkVersionData dxvk_data[static 1])
 {
         const char *system32_info_strs[3];
         XteeString system32_path = { 0 };
@@ -1344,7 +1348,7 @@ xtee_prefix_install_dxvk(XteePrefix *prefix,
 }
 
 int
-xtee_prefix_remove_dxvk(XteePrefix *prefix)
+xtee_prefix_remove_dxvk(XteePrefix prefix[static 1])
 {
         const char *system32_info_strs[3];
         XteeString system32_path = { 0 };

@@ -73,7 +73,7 @@ XTEE_XT_CALLBACK_FUNC(new_prefix_dialog_arch_radiobox_cb)
 }
 
 static void
-print_dir_status_error(char *s, Widget parent)
+print_dir_status_error(char s[static 1], Widget parent)
 {
         gui_print_error_log_and_dialog(s, parent);
 }
@@ -108,7 +108,7 @@ hide_new_prefix_working_dialog(void)
 }
 
 static int
-fork_exec_isolate_home(XteePrefix *prefix)
+fork_exec_isolate_home(XteePrefix prefix[static 1])
 {
         XteeEnvData env_data[3];
         char *args[2] = { "-q", "isolate_home" };
@@ -129,7 +129,7 @@ fork_exec_isolate_home(XteePrefix *prefix)
 }
 
 static int
-fork_exec_wineboot_init(XteePrefix *prefix)
+fork_exec_wineboot_init(XteePrefix prefix[static 1])
 {
         XteeEnvData env_data[2];
         char *args[1] = { "-i" };
@@ -409,7 +409,7 @@ load_prefix_error:
 }
 
 static void
-create_new_prefix_arch_radiobox(XteeGuiBasicFormDialog *dialog)
+create_new_prefix_arch_radiobox(XteeGuiBasicFormDialog dialog[static 1])
 {
         XteeGuiFormField *last_field;
 
@@ -422,7 +422,8 @@ create_new_prefix_arch_radiobox(XteeGuiBasicFormDialog *dialog)
 }
 
 static void
-create_new_prefix_wine_version_dropdownlist(XteeGuiBasicFormDialog *dialog)
+create_new_prefix_wine_version_dropdownlist(
+                XteeGuiBasicFormDialog dialog[static 1])
 {
         XteeStringList items_list;
 
@@ -434,7 +435,7 @@ create_new_prefix_wine_version_dropdownlist(XteeGuiBasicFormDialog *dialog)
 }
 
 void
-xtee_gui_show_new_prefix_dialog(XteeGuiBasicFormDialog *dialog)
+xtee_gui_show_new_prefix_dialog(XteeGuiBasicFormDialog dialog[static 1])
 {
         static bool is_dialog_ready = false;
 

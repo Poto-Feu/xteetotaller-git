@@ -59,7 +59,7 @@ set_log_level(void)
 }
 
 void
-print_error(const char *s)
+print_error(const char s[static 1])
 {
         fprintf(stderr, "ERROR: %s\n", s);
 }
@@ -79,7 +79,7 @@ print_error_strs(const char **strs)
 }
 
 void
-print_warning(const char *s)
+print_warning(const char s[static 1])
 {
         if (xtee_log_level >= XTEE_LOG_WARN) {
                 fprintf(stderr, "WARNING: %s\n", s);
@@ -105,7 +105,7 @@ print_warning_strs(const char **strs)
 }
 
 void
-print_info(const char *s)
+print_info(const char s[static 1])
 {
         if (xtee_log_level == XTEE_LOG_INFO) {
                 fprintf(stderr, "INFO: %s\n", s);

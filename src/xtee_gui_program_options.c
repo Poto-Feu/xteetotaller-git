@@ -128,7 +128,7 @@ XTEE_XT_CALLBACK_FUNC(program_options_dialog_cancel_cb)
 }
 
 static void
-reload_program_cmd_line_args_list(XteeGuiBasicFormDialog *dialog)
+reload_program_cmd_line_args_list(XteeGuiBasicFormDialog dialog[static 1])
 {
         XteeGuiListButtonsForm *args_field;
         XteeProgram *program;
@@ -277,8 +277,8 @@ XTEE_XT_CALLBACK_FUNC(remove_arg_btn_cb)
 }
 
 static void
-set_program_args_widgets(XteeGuiBasicFormDialog *dialog,
-                XteeGuiFormField *args_field)
+set_program_args_widgets(XteeGuiBasicFormDialog dialog[static 1],
+                XteeGuiFormField args_field[static 1])
 {
         XteeGuiListButtonsForm *listbuttons_form;
         Widget add_arg_btn;
@@ -301,7 +301,7 @@ typedef struct NewEnvVarOkData {
 /* Environment variables in the list will be shown in the "name=value"
  * format. */
 static void
-reload_program_env_vars_list(XteeGuiBasicFormDialog *dialog)
+reload_program_env_vars_list(XteeGuiBasicFormDialog dialog[static 1])
 {
         XteeGuiFormField *env_vars_field;
         Widget list_w;
@@ -500,8 +500,8 @@ XTEE_XT_CALLBACK_FUNC(remove_var_btn_cb)
 }
 
 static void
-set_program_env_var_widgets(XteeGuiBasicFormDialog *dialog,
-                XteeGuiFormField *env_var_field)
+set_program_env_var_widgets(XteeGuiBasicFormDialog dialog[static 1],
+                XteeGuiFormField env_var_field[static 1])
 {
         XteeGuiListButtonsForm *listbuttons_form;
         Widget add_var_btn;
@@ -517,8 +517,8 @@ set_program_env_var_widgets(XteeGuiBasicFormDialog *dialog,
 }
 
 static void
-set_program_exe_path_field(const XteeGuiBasicFormDialog *dialog,
-                XteeProgram *program)
+set_program_exe_path_field(const XteeGuiBasicFormDialog dialog[static 1],
+                XteeProgram program[static 1])
 {
         XteeGuiFormField *exe_path_field;
 
@@ -530,7 +530,7 @@ set_program_exe_path_field(const XteeGuiBasicFormDialog *dialog,
 
 void
 xtee_gui_show_program_options_dialog(Widget main_win,
-                XteeGuiBasicFormDialog *dialog)
+                XteeGuiBasicFormDialog dialog[static 1])
 {
         static bool is_dialog_ready = false;
         XteeString program_str;

@@ -22,6 +22,6 @@
 #include "xtee_gui_form.h"
 
 void xtee_gui_new_program_show_dialog(
-                XteeGuiBasicFormDialog *new_program_dialog);
+                XteeGuiBasicFormDialog new_program_dialog[static 1]);
 
 #endif

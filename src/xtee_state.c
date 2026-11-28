@@ -39,7 +39,7 @@ xtee_state_get_loaded_prefix(void)
 }
 
 void
-xtee_state_set_loaded_prefix(const XteePrefix *val)
+xtee_state_set_loaded_prefix(const XteePrefix val[static 1])
 {
         if (xtee_state_is_prefix_loaded) {
                 print_info("Clearing previous loaded prefix.");

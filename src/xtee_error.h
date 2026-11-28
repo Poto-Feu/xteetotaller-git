@@ -34,11 +34,11 @@ void set_log_level(void);
  * The last element must be a NULL pointer.
  * No punctuation is added between strings so the space character should be
  * inserted at the end of every string barring the last. */
-void print_error(const char *s);
+void print_error(const char s[static 1]);
 void print_error_strs(const char **strs);
-void print_warning(const char *s);
+void print_warning(const char s[static 1]);
 void print_warning_strs(const char **strs);
-void print_info(const char *s);
+void print_info(const char s[static 1]);
 void print_info_strs(const char **strs);
 
 /* Simple utility function */

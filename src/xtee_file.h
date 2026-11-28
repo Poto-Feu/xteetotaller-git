@@ -47,24 +47,25 @@ int xtee_directory_exist_or_create(const XteeConstString path);
 
 /* If a non-zero value is returned, a reading error occured and the type
  * argument is not guaranteed to be set. */
-int xtee_get_executable_type(enum XteeExecutableType *type,
+int xtee_get_executable_type(enum XteeExecutableType type[static 1],
                 const XteeConstString cstr);
 
 bool xtee_is_file_msi(const XteeConstString cstr);
 
-enum XteeDirStatus xtee_get_dir_status(const char *path);
+enum XteeDirStatus xtee_get_dir_status(const char path[static 1]);
 
-bool xtee_does_dir_exist(const char *path);
+bool xtee_does_dir_exist(const char path[static 1]);
 
 /* If there are no files in the specified directory, list->n is set to 0 and
  * list->data is set to NULL.
  * A non-zero value is returned on error. */
 int xtee_file_get_dir_files_list(XteeConstString dir_path,
-                XteeStringList *list);
+                XteeStringList list[static 1]);
 
-bool xtee_is_file_regular(const char *path);
-bool xtee_is_file_directory(const char *path);
+bool xtee_is_file_regular(const char path[static 1]);
+bool xtee_is_file_directory(const char path[static 1]);
 
-int xtee_file_copy(const char *restrict dest, const char *restrict file_path);
+int xtee_file_copy(const char dest[restrict static 1],
+                const char file_path[restrict static 1]);
 
 #endif

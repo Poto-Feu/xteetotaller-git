@@ -109,46 +109,48 @@ typedef struct XteePrefixIdBlock {
 void xtee_prefixes_init(void);
 void xtee_prefixes_free(void);
 
-void init_XteePrefix(XteePrefix *prefix);
-void xtee_free_prefix_struct(XteePrefix *prefix);
+void init_XteePrefix(XteePrefix prefix[static 1]);
+void xtee_free_prefix_struct(XteePrefix prefix[static 1]);
 
-void free_XteePrefixIdBlock(XteePrefixIdBlock *);
+void free_XteePrefixIdBlock(XteePrefixIdBlock block[static 1]);
 
-enum XteeNewPrefixCreateStatus create_new_prefix(const char *id,
-                const char *dir, const char *wine_version,
+enum XteeNewPrefixCreateStatus create_new_prefix(const char id[static 1],
+                const char dir[static 1], const char wine_version[static 1],
                 enum XteePrefixArch arch, bool isolate_home);
-enum XteeLoadPrefixStatus xtee_prefix_load(XteePrefix *prefix,
-                const char *id);
-int xtee_prefix_save_config(XteePrefix *prefix);
+enum XteeLoadPrefixStatus xtee_prefix_load(XteePrefix prefix[static 1],
+                const char id[static 1]);
+int xtee_prefix_save_config(XteePrefix prefix[static 1]);
 
-int get_prefixes_ids(XteePrefixIdBlock *block);
+int get_prefixes_ids(XteePrefixIdBlock block[static 1]);
 
 /* We cannot use const for program as its values are used in an
  * XteeConfigurationEntry struct, which discards the const qualifier. */
-enum XteeAddProgramStatus add_program_to_prefix(XteePrefix *prefix,
-                XteeProgram *program);
+enum XteeAddProgramStatus add_program_to_prefix(XteePrefix prefix[static 1],
+                XteeProgram program[static 1]);
 
-int xtee_prefix_reload_programs_list(XteePrefix *prefix);
+int xtee_prefix_reload_programs_list(XteePrefix prefix[static 1]);
 
 enum XteePrefixArch get_prefix_arch_from_str(const char *s);
 
 /* Returned string must be freed except if NULL is returned. */
-char *xtee_prefix_get_WINEDLLOVERRIDES_env_value(const XteePrefix *prefix);
+char *xtee_prefix_get_WINEDLLOVERRIDES_env_value(
+                const XteePrefix prefix[static 1]);
 
-int xtee_prefix_save_program(XteePrefix *prefix, XteeProgram *program);
+int xtee_prefix_save_program(XteePrefix prefix[static 1],
+                XteeProgram program[static 1]);
 
 /* The returned pointer is dynamically allocated.
  * Don't forget to call xtee_free_program and free on the pointer! */
-XteeProgram *xtee_prefix_get_program_data(const XteePrefix *prefix,
-                const char *program_id,
-                enum XteeGetProgramDataStatus *status);
+XteeProgram *xtee_prefix_get_program_data(const XteePrefix prefix[static 1],
+                const char program_id[static 1],
+                enum XteeGetProgramDataStatus status[static 1]);
 
 /* Both xtee_prefix_install_dxvk and xtee_prefix_remove_dxvk call
  * xtee_gui_update_display as the process is not forked when calling these
  * functions. */
-int xtee_prefix_install_dxvk(XteePrefix *prefix,
-                const XteeDxvkVersionData *dxvk_data);
-int xtee_prefix_remove_dxvk(XteePrefix *prefix);
+int xtee_prefix_install_dxvk(XteePrefix prefix[static 1],
+                const XteeDxvkVersionData dxvk_data[static 1]);
+int xtee_prefix_remove_dxvk(XteePrefix prefix[static 1]);
 
 /* Do not free returned string as they are pointers to string literals. */
 inline char *
