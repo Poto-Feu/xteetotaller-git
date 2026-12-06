@@ -32,13 +32,13 @@ Features
 * Setting X11 DISPLAY per program
 * Disabling winemenubuilder for each prefix
 * No internet access, no automatic downloads
+* In-program help system
 
 Planned features
 ================
 * Set dll overrides for each program
 * Set environment variables for prefixes
 * Set niceness value for each program
-* In-program help system
 
 Quick start
 ===========
