@@ -1,3 +1,7 @@
+2026-12-06
+* Add basic Help system and write Getting started section
+* Fix capitalization in Open Prefix menu button
+
 2026-11-28
 * Use [static 1] length for even more array function parameters
 * Set next version in README to 0.3

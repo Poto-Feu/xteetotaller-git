@@ -19,6 +19,7 @@
 #include "xtee_gui.h"
 #include "xtee_error.h"
 #include "xtee_file.h"
+#include "xtee_gui_help.h"
 #include "xtee_gui_new_prefix.h"
 #include "xtee_gui_new_program.h"
 #include "xtee_gui_preferences.h"
@@ -1088,7 +1089,7 @@ show_open_prefix_dialog(void)
                 XmString dialog_title;
                 XmString selection_label;
 
-                dialog_title = xtee_new_XmString("Open prefix");
+                dialog_title = xtee_new_XmString("Open Prefix");
                 selection_label = xtee_new_XmString("Prefixes");
                 XtSetArg(args[n], XmNdialogTitle, dialog_title); n++;
                 XtSetArg(args[n], XmNlistLabelString, selection_label); n++;
@@ -1519,7 +1520,8 @@ XTEE_XT_CALLBACK_FUNC(wine_menu_cb)
 static
 XTEE_XT_CALLBACK_FUNC(help_menu_cb)
 {
-        const int about_item_i = 0;
+        const int getting_started_i = 0;
+        const int about_item_i = 1;
         int item_i;
 
         (void)w;
@@ -1535,6 +1537,8 @@ XTEE_XT_CALLBACK_FUNC(help_menu_cb)
                         about_dialog = create_about_dialog();
                 }
                 XtManageChild(about_dialog);
+        } else if (item_i == getting_started_i) {
+                xtee_gui_help_show_getting_started(main_gui_data.main_win);
         }
 }
 
@@ -1552,7 +1556,7 @@ gui_create_menubar(void)
         XmString winecfg_str, uninstaller_str, explorer_str, control_panel_str,
                  regedit_str, winefile_str, winetricks_str, kill_wine_str;
         XmString kill_wine_acc;
-        XmString about_str;
+        XmString getting_started_str, about_str;
         const char *help_button_id = "button_4";
         const int file_button_i = 0;
         const int edit_button_i = 1;
@@ -1589,7 +1593,7 @@ gui_create_menubar(void)
         XtSetSensitive(tmp_w, False);
 
         new_prefix_str = xtee_new_XmString("New Prefix");
-        open_prefix_str = xtee_new_XmString("Open prefix");
+        open_prefix_str = xtee_new_XmString("Open Prefix");
         exit_str = xtee_new_XmString("Exit");
         new_prefix_acc = xtee_new_XmString("Ctrl+N");
         open_prefix_acc = xtee_new_XmString("Ctrl+O");
@@ -1673,12 +1677,16 @@ gui_create_menubar(void)
         XmStringFree(winefile_str);
         XmStringFree(winetricks_str);
         XmStringFree(kill_wine_acc);
+        getting_started_str = xtee_new_XmString("Getting started");
         about_str = xtee_new_XmString("About XTeetotaller");
         main_gui_data.help_menu = XmVaCreateSimplePulldownMenu(
                         main_gui_data.menubar, "help_menu", help_button_i,
                         help_menu_cb,
+                        XmVaPUSHBUTTON, getting_started_str, 'G', NULL, NULL,
+                        XmVaSEPARATOR,
                         XmVaPUSHBUTTON, about_str, 'A', NULL, NULL,
                         NULL);
+        XmStringFree(getting_started_str);
         XmStringFree(about_str);
 
         XtManageChild(main_gui_data.menubar);
