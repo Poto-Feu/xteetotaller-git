@@ -71,7 +71,6 @@ create_gui_label_text_form(XteeGuiLabelTextForm form_data[static 1],
                         label_name, label_str);
         form_data->text = XtVaCreateManagedWidget(text_name,
                         xmTextFieldWidgetClass, form_data->form,
-                        XmNrenderTable, xtee_gui_render_table,
                         XmNtopAttachment, XmATTACH_FORM,
                         XmNleftAttachment, XmATTACH_WIDGET,
                         XmNleftWidget, form_data->label,
@@ -140,6 +139,7 @@ create_gui_ltpf(XteeGuiLTPF form_data[static 1], Widget parent,
                         XmNlabelString, tmp_str,
                         XmNtopAttachment, XmATTACH_FORM,
                         XmNrightAttachment, XmATTACH_FORM,
+                        XmNmarginWidth, 5,
                         NULL);
         XmStringFree(tmp_str);
         form_data->browse_dialog = xtee_create_FileSelectionDialog(parent,
@@ -150,7 +150,6 @@ create_gui_ltpf(XteeGuiLTPF form_data[static 1], Widget parent,
                         (XtPointer)form_data->browse_dialog);
         form_data->text = XtVaCreateManagedWidget(text_name,
                         xmTextFieldWidgetClass, form_data->form,
-                        XmNrenderTable, xtee_gui_render_table,
                         XmNtopAttachment, XmATTACH_FORM,
                         XmNleftAttachment, XmATTACH_WIDGET,
                         XmNleftWidget, form_data->label,

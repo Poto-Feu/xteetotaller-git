@@ -1,3 +1,9 @@
+2026-12-07
+* Set labels and buttons font through Xt fallback resources
+* Replace XteeGuiBasicFormDialog renderTable with fallback resources
+* Set even more widgets font to Helvetica
+* Use larger font for XteeGuiBasicFormDialog browse button
+
 2026-12-06
 * Add basic Help system and write Getting started section
 * Fix capitalization in Open Prefix menu button

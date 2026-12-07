@@ -103,8 +103,6 @@ XteeGuiData xtee_gui_data_struct = { 0 };
 static const char *prefix_button_id = "button_2";
 static const char *wine_button_id = "button_3";
 
-XmRenderTable xtee_gui_render_table;
-
 static struct XteeGuiMainData main_gui_data = { 0 };
 
 static XteePushButtonData programs_btns_data[] = {
@@ -1741,7 +1739,6 @@ xtee_gui_free(void)
                         &xtee_gui_data_struct.prefix_options_dialog);
         free_XteeGuiBasicFormDialog(&xtee_gui_data_struct.new_program_dialog);
         XtDestroyWidget(main_gui_data.toplevel);
-        XmRenderTableFree(xtee_gui_render_table);
 }
 
 static
@@ -1782,25 +1779,37 @@ set_window_close_callback(Widget shell)
         XmAddProtocolCallback(shell, prop, prot, shell_close_callback, NULL);
 }
 
-static void
-create_xtee_render_table(void)
-{
-        const char *xlfd_str =
-                "-misc-fixed-medium-r-*-*-13-*-*-*-*-80-iso10646-*";
-        Arg args[10];
-        Cardinal n;
-        XmRendition rendition;
-
-        n = 0;
-        XtSetArg(args[n], XmNfontName, xlfd_str); n++;
-        XtSetArg(args[n], XmNfontType, XmFONT_IS_FONT); n++;
-        XtSetArg(args[n], XmNloadModel, XmLOAD_IMMEDIATE); n++;
-        rendition = XmRenditionCreate(main_gui_data.toplevel,
-                        "text_field_tag", args, n);
-        xtee_gui_render_table = XmRenderTableAddRenditions(NULL, &rendition, 1,
-                        XmMERGE_NEW);
-        XmRenditionFree(rendition);
-}
+static String fallback_resources[] = {
+        "*XmLabelGadget.fontList: "
+                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
+        "*XmLabel.fontList: "
+                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
+        "*XmPushButton.fontList: "
+                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
+        "*XmPushButtonGadget.fontList: "
+                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
+        "*XmCascadeButton.fontList: "
+                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
+        "*XmCascadeButtonGadget.fontList: "
+                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
+        "*XmList.fontList: "
+                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
+        "*XmToggleButtonGadget.fontList: "
+                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
+        "*XmComboBox*fontList: "
+                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
+        "*XmFileSelectionBox*fontList: "
+                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
+        "*XmText.fontList: "
+                "-misc-fixed-medium-r-*-*-13-*-*-*-*-80-iso10646-1",
+        "*XmTextField.fontList: "
+                "-misc-fixed-medium-r-*-*-13-*-*-*-*-80-iso10646-1",
+        "*browse_btn.fontList: "
+                "-adobe-helvetica-medium-r-normal-*-14-*-*-*-*-*-iso10646-1",
+        "XTeetotaller*help_dialog*dialog_help_text.fontList: "
+                "-adobe-helvetica-medium-r-normal-*-14-100-*-*-*-*-iso10646-1",
+        NULL,
+};
 
 void
 xtee_gui_init(int argc[static 1], char *argv[])
@@ -1812,10 +1821,9 @@ xtee_gui_init(int argc[static 1], char *argv[])
         XtSetLanguageProc(NULL, NULL, NULL);
         main_gui_data.toplevel = XtVaOpenApplication(
                         &main_gui_data.app_context, "XTeetotaller", NULL, 0,
-                        argc, argv, NULL,
+                        argc, argv, fallback_resources,
                         sessionShellWidgetClass, NULL);
         set_window_close_callback(main_gui_data.toplevel);
-        create_xtee_render_table();
 
         screen = XtScreen(main_gui_data.toplevel);
         screen_width = WidthOfScreen(screen);
