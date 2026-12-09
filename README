@@ -2,9 +2,9 @@ xteetotaller is a Wine prefix manager.
 Current version is 0.3.
 This software is still in Alpha state, use at your own risk.
 
-The only required dependencies are Motif and standard X11 libraries.
+The only required dependencies are Motif >= 2.3 and standard X11 libraries.
 It requires a C99-compliant compiler with some parts of the Single Unix
-Specification, Version 3 (also known as POSIX.1-2001), implemented.
+Specification, Version 3 (also known as POSIX.1-2001) implemented.
 
 xteetotaller is meant to be used on an x86 CPU.
 Using this program on any other CPU architecture may cause issues.
@@ -12,7 +12,7 @@ Using this program on any other CPU architecture may cause issues.
 Third-party libraries licenses are present in the licenses subdirectory.
 Building and installation information are available in the INSTALL file.
 
-Winetricks must be installed on the system where xteetotaller is used.
+Note: Winetricks must be installed on the system where xteetotaller is used.
 
 WARNING: Pure 64-bit Wine versions are not supported. This means that Wine
 builds that cannot run 32-bit executables will not be detected correctly by
@@ -127,7 +127,6 @@ This is unnoticeable for the user in most cases, but must still be addressed.
 * There are no documentation or help system for the program.
 * Labels with UTF-8 characters may not be displayed correctly.
 However, this isssue should not be present on TextField widgets.
-* Some fonts are hardcoded and cannot be modified with Xt resources.
 * Some errors may result in a crash or are ignored silently.
 The former is mostly caused by a configuration file writing error.
 This should not happen unless the file system is corrupted or has not enough

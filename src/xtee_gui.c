@@ -1529,14 +1529,14 @@ XTEE_XT_CALLBACK_FUNC(help_menu_cb)
 #pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
         item_i = (int)client_data;
 #pragma GCC diagnostic pop
-        if (item_i == about_item_i) {
+        if (item_i == getting_started_i) {
+                xtee_gui_help_show_getting_started(main_gui_data.main_win);
+        } else if (item_i == about_item_i) {
                 static Widget about_dialog = NULL;
                 if (!about_dialog) {
                         about_dialog = create_about_dialog();
                 }
                 XtManageChild(about_dialog);
-        } else if (item_i == getting_started_i) {
-                xtee_gui_help_show_getting_started(main_gui_data.main_win);
         }
 }
 
@@ -1780,34 +1780,29 @@ set_window_close_callback(Widget shell)
 }
 
 static String fallback_resources[] = {
-        "*XmLabelGadget.fontList: "
-                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
-        "*XmLabel.fontList: "
-                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
-        "*XmPushButton.fontList: "
-                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
-        "*XmPushButtonGadget.fontList: "
-                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
-        "*XmCascadeButton.fontList: "
-                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
-        "*XmCascadeButtonGadget.fontList: "
-                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
-        "*XmList.fontList: "
-                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
-        "*XmToggleButtonGadget.fontList: "
-                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
-        "*XmComboBox*fontList: "
-                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
-        "*XmFileSelectionBox*fontList: "
-                "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-iso10646-1",
-        "*XmText.fontList: "
-                "-misc-fixed-medium-r-*-*-13-*-*-*-*-80-iso10646-1",
-        "*XmTextField.fontList: "
-                "-misc-fixed-medium-r-*-*-13-*-*-*-*-80-iso10646-1",
-        "*browse_btn.fontList: "
-                "-adobe-helvetica-medium-r-normal-*-14-*-*-*-*-*-iso10646-1",
-        "XTeetotaller*help_dialog*dialog_help_text.fontList: "
-                "-adobe-helvetica-medium-r-normal-*-14-100-*-*-*-*-iso10646-1",
+        "*XmCascadeButton.renderTable: default",
+        "*XmCascadeButtonGadget.renderTable: default",
+        "*XmComboBox.renderTable: default",
+        "*XmFileSelectionBox.renderTable: default",
+        "*XmLabelGadget.renderTable: default",
+        "*XmLabel.renderTable: default",
+        "*XmLabelGadget.renderTable: default",
+        "*XmList.renderTable: default",
+        "*XmToggleButtonGadget.renderTable: default",
+        "*XmPushButton.renderTable: default",
+        "*XmPushButtonGadget.renderTable: default",
+        "*renderTable.default.fontType: FONT_IS_XFT",
+        "*renderTable.default.fontName: Sans",
+        "*renderTable.default.fontSize: 9",
+        "*XmText.renderTable: fixed",
+        "*XmTextField.renderTable: fixed",
+        "*renderTable.fixed.fontType: FONT_IS_XFT",
+        "*renderTable.fixed.fontName: Monospace",
+        "*renderTable.fixed.fontSize: 9",
+        "*help_dialog*dialog_help_text*renderTable: help_text_font",
+        "*help_text_font.fontType: FONT_IS_XFT",
+        "*help_text_font.fontName: Monospace",
+        "*help_text_font.fontSize: 12",
         NULL,
 };
 

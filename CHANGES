@@ -1,8 +1,13 @@
+2026-12-09
+* Make Help menu callback order more logical
+* Use XFT fonts for Motif widgets and update dependencies in README and INSTALL
+
 2026-12-07
 * Set labels and buttons font through Xt fallback resources
 * Replace XteeGuiBasicFormDialog renderTable with fallback resources
 * Set even more widgets font to Helvetica
 * Use larger font for XteeGuiBasicFormDialog browse button
+* Remove font hardcoding warning in README
 
 2026-12-06
 * Add basic Help system and write Getting started section
