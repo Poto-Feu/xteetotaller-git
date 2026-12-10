@@ -25,7 +25,7 @@ a bug report:
 - On Github, by opening an issue
 
 For reference, these are the configurations on which xteetotaller was tested:
-- Slackware64-15.0 with and multilib testing repositories enabled
+- Slackware64-15.0 with mesa and multilib testing repositories enabled
 - FreeBSD 15.1-RELEASE qemu VM without hardware acceleration
 
 The built program was also tested on the following window managers:
