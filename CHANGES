@@ -1,6 +1,10 @@
+2026-12-10
+* Remove over-detailed descriptions in INSTALL
+
 2026-12-09
 * Make Help menu callback order more logical
 * Use XFT fonts for Motif widgets and update dependencies in README and INSTALL
+* Rename Getting started help section to Quick start
 
 2026-12-07
 * Set labels and buttons font through Xt fallback resources

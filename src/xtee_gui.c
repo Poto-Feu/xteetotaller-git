@@ -1518,7 +1518,7 @@ XTEE_XT_CALLBACK_FUNC(wine_menu_cb)
 static
 XTEE_XT_CALLBACK_FUNC(help_menu_cb)
 {
-        const int getting_started_i = 0;
+        const int quick_start_i = 0;
         const int about_item_i = 1;
         int item_i;
 
@@ -1529,8 +1529,8 @@ XTEE_XT_CALLBACK_FUNC(help_menu_cb)
 #pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
         item_i = (int)client_data;
 #pragma GCC diagnostic pop
-        if (item_i == getting_started_i) {
-                xtee_gui_help_show_getting_started(main_gui_data.main_win);
+        if (item_i == quick_start_i) {
+                xtee_gui_help_show_quick_start(main_gui_data.main_win);
         } else if (item_i == about_item_i) {
                 static Widget about_dialog = NULL;
                 if (!about_dialog) {
@@ -1554,7 +1554,7 @@ gui_create_menubar(void)
         XmString winecfg_str, uninstaller_str, explorer_str, control_panel_str,
                  regedit_str, winefile_str, winetricks_str, kill_wine_str;
         XmString kill_wine_acc;
-        XmString getting_started_str, about_str;
+        XmString quick_start_str, about_str;
         const char *help_button_id = "button_4";
         const int file_button_i = 0;
         const int edit_button_i = 1;
@@ -1675,16 +1675,16 @@ gui_create_menubar(void)
         XmStringFree(winefile_str);
         XmStringFree(winetricks_str);
         XmStringFree(kill_wine_acc);
-        getting_started_str = xtee_new_XmString("Getting started");
+        quick_start_str = xtee_new_XmString("Quick start");
         about_str = xtee_new_XmString("About XTeetotaller");
         main_gui_data.help_menu = XmVaCreateSimplePulldownMenu(
                         main_gui_data.menubar, "help_menu", help_button_i,
                         help_menu_cb,
-                        XmVaPUSHBUTTON, getting_started_str, 'G', NULL, NULL,
+                        XmVaPUSHBUTTON, quick_start_str, 'Q', NULL, NULL,
                         XmVaSEPARATOR,
                         XmVaPUSHBUTTON, about_str, 'A', NULL, NULL,
                         NULL);
-        XmStringFree(getting_started_str);
+        XmStringFree(quick_start_str);
         XmStringFree(about_str);
 
         XtManageChild(main_gui_data.menubar);

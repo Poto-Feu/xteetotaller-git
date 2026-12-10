@@ -34,7 +34,7 @@
 #define XTEE_GUI_HELP_LR_MARGIN 25
 
 enum XteeGuiHelpSection {
-        XTEE_GUI_HELP_SECTION_GETTING_STARTED = 0,
+        XTEE_GUI_HELP_SECTION_QUICK_START = 0,
         XTEE_GUI_HELP_SECTION_LAST
 };
 
@@ -144,7 +144,7 @@ xtee_gui_help_create_dialog(Widget main_win)
 static void
 xtee_gui_help_set_dialog_text(enum XteeGuiHelpSection section)
 {
-        char *getting_started_content = {
+        char *quick_start_content = {
                 "Welcome to XTeetotaller!\n"
                         "This guide will help you getting started with this "
                         "program.\n\n"
@@ -207,10 +207,10 @@ xtee_gui_help_set_dialog_text(enum XteeGuiHelpSection section)
         char *section_text;
 
         switch (section) {
-                case XTEE_GUI_HELP_SECTION_GETTING_STARTED:
+                case XTEE_GUI_HELP_SECTION_QUICK_START:
                         print_info("Setting help dialog text to "
-                                        "\"Getting Started\" section");
-                        section_text = getting_started_content;
+                                        "\"Quick start\" section");
+                        section_text = quick_start_content;
                         break;
                 default:
                         return;
@@ -238,8 +238,8 @@ xtee_gui_help_show_dialog(Widget main_win, enum XteeGuiHelpSection section)
 }
 
 void
-xtee_gui_help_show_getting_started(Widget main_win)
+xtee_gui_help_show_quick_start(Widget main_win)
 {
         xtee_gui_help_show_dialog(main_win,
-                        XTEE_GUI_HELP_SECTION_GETTING_STARTED);
+                        XTEE_GUI_HELP_SECTION_QUICK_START);
 }

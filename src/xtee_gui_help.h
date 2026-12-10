@@ -21,6 +21,6 @@
 
 #include <X11/Intrinsic.h>
 
-void xtee_gui_help_show_getting_started(Widget main_win);
+void xtee_gui_help_show_quick_start(Widget main_win);
 
 #endif

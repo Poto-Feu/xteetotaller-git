@@ -24,36 +24,16 @@ However, if you encounter any build issues on an UNIX-like system, please file
 a bug report:
 - On Github, by opening an issue
 
-For reference, this is the setup which I used to compile xteetotaller:
+For reference, these are the configurations on which xteetotaller was tested:
 - Slackware64-15.0 with and multilib testing repositories enabled
-- Motif 2.3.8
-- GCC 15.2.0 from the testing repository
-- glibc 2.42 from the testing repository
-- autoconf 2.69
-- automake 1.16.2
-- Mesa 25.0.7 from the testng repository
-- bmake 20260912 (port of the NetBSD make tool)
-- AMD Ryzen 5 2600X with MSI B450M PRO-VDH MAX motherboard
-- XFX AMD RX 570 4GB
+- FreeBSD 15.1-RELEASE qemu VM without hardware acceleration
 
 The built program was also tested on the following window managers:
-- WindowMaker 0.95.9 from slackware64 repository
-- emwm (Enhanced Motif Window Manager) 2.1 from slackbuilds.org
-
-It was also tested on a FreeBSD QEMU VM on 2026-11-03 with the following
-specifications:
-- FreeBSD 15.1-RELEASE with UEFI
-- qemu 10.2.4 from slackbuilds.org
-- pc machine type
-- virtio-vga-gl display device with virtio-gpu-qemu-kmod
-- Xorg 21.1.25 with xf86-video-scfb
-- emwm 2.1
-- build with stock clang with modified CFLAGS and LDFLAGS to search /usr/local
-- hardware acceleration and non-system installations of wine versions could not
-be tested
+- WindowMaker
+- emwm (Enhanced Motif Window Manager)
 
 bmake is used to check if the Makefile generated with the autoconf configure
-script does not use GNU Make extensions
+script does not use GNU Make extensions.
 
 Basic instructions
 ==================
