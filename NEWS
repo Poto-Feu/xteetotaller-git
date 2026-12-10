@@ -1,3 +1,10 @@
+Release notes for xteetotaller version 0.3, December 2026
+* Implement basic in-program manual
+* Write basic man page
+* Replace font hardcoding with Xt fallback resources
+* Use Xft for fonts and bump required Motif version to 2.3
+* Use [static 1] for some array parameters to improve compilers diagnostics
+
 Release notes for xteetotaller version 0.2, November 2026
 * Implement Program Info dialog
 * Fix directories errors on first launch

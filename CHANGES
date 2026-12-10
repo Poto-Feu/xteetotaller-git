@@ -1,6 +1,7 @@
 2026-12-10
 * Remove over-detailed descriptions in INSTALL
 * Fix minor typo in INSTALL
+* 0.3 release
 
 2026-12-09
 * Make Help menu callback order more logical
