@@ -1,4 +1,4 @@
-xteetotaller is a Wine prefix manager.
+XTeetotaller is a Wine prefix manager.
 Current version is 0.3.
 This software is still in Alpha state, use at your own risk.
 
@@ -6,13 +6,13 @@ The only required dependencies are Motif >= 2.3 and standard X11 libraries.
 It requires a C99-compliant compiler with some parts of the Single Unix
 Specification, Version 3 (also known as POSIX.1-2001) implemented.
 
-xteetotaller is meant to be used on an x86 CPU.
+XTeetotaller is meant to be used on an x86 CPU.
 Using this program on any other CPU architecture may cause issues.
 
 Third-party libraries licenses are present in the licenses subdirectory.
 Building and installation information are available in the INSTALL file.
 
-Note: Winetricks must be installed on the system where xteetotaller is used.
+Note: Winetricks must be installed on the system where XTeetotaller is used.
 
 WARNING: Pure 64-bit Wine versions are not supported. This means that Wine
 builds that cannot run 32-bit executables will not be detected correctly by
@@ -42,27 +42,27 @@ Planned features
 
 Quick start
 ===========
-xteetotaller stores its data in the path specified by the $XTEE_DATA_DIR
+XTeetotaller stores its data in the path specified by the $XTEE_DATA_DIR
 environment variable or if the former is undefined in the $HOME/.xteetotaller
 directory, as most program made for UNIX-like do.
-Please note that xteetotaller will not create a subdirectory in the path
+Please note that XTeetotaller will not create a subdirectory in the path
 specified by $XTEE_DATA_DIR.
-For instance, if you want to put xteetotaller data in $HOME/.local/share,
+For instance, if you want to put XTeetotaller data in $HOME/.local/share,
 you should create a subdirectory and set $XTEE_DATA_DIR to
 "$HOME/.local/share/xteetotaller".
-On first launch, the directory structure of the xteetotaller data directory
+On first launch, the directory structure of the XTeetotaller data directory
 will be created.
 
-Here is an overview of the xteetotaller data directory:
+Here is an overview of the XTeetotaller data directory:
 1. A config file simply named "config"
-2. A prefixes directory holding internal xteetotaller data for user-created
+2. A prefixes directory holding internal XTeetotaller data for user-created
 prefixes
 2.1 One subdirectory for each created prefix
 3. A components directory for user-installed Wine and DXVK versions
 3.1 A dxvk subdirectory to store DXVK versions
 3.2 A wine subdirectory to store Wine versions
 
-There are two ways of using Wine with xteetotaller:
+There are two ways of using Wine with XTeetotaller:
 * Either use the Wine version installed on the system. It should be located in
 /usr/bin or /usr/local/bin.
 * Install a wine build in $XTEE_DATA_DIR/components/wine
@@ -86,7 +86,7 @@ $XTEE_DATA_DIR/components/dxvk.
 
 To create a prefix, an empty directory where Wine prefix files will be stored
 must be created.
-When this is done, run xteetotaller and click on File -> New prefix.
+When this is done, run XTeetotaller and click on File -> New prefix.
 A dialog will be opened where you can set the prefix parameters.
 Select the created empty directory as the prefix directory and select a Wine
 version on the drop down list.
@@ -114,7 +114,7 @@ However, it is possible to copy and paste with middle click like all X11
 programs do.
 IBM Common User Access keyboard shortcuts for Cut/Copy/Paste such as Shift+Ins
 are also supported.
-* Prefixes cannot be deleted with xteetotaller.
+* Prefixes cannot be deleted within XTeetotaller.
 They can however be deleted by removing the appropriate directory in
 $XTEE_DATA_DIR/prefixes.
 The directory used for prefixes files can also be safely deleted after doing
@@ -132,14 +132,14 @@ The former is mostly caused by a configuration file writing error.
 This should not happen unless the file system is corrupted or has not enough
 free space, or the files have incorrect permissions.
 This is not a big issue as the user will probably notice these issues on
-other programs before launching xteetotaller or will be the result of their own actions.
+other programs before launching XTeetotaller or will be the result of their own actions.
 * There are TOCTOU vulnerabilities.
 Wine and DXVK versions and prefix and programs information are read during the
-launch of xteetotaller.
-These should not be deleted or modified by an external tool while xteetotaller
+launch of XTeetotaller.
+These should not be deleted or modified by an external tool while XTeetotaller
 is running.
 However, it is safe to delete Wine, DXVK, program configuration files and
-prefixes directories when xteetotaller is closed.
+prefixes directories when XTeetotaller is closed.
 
 Copyright and licensing information
 ===================================
